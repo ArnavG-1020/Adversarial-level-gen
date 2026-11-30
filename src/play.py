@@ -2,15 +2,16 @@ import pygame
 import loader
 from tiles import COLORS, EMPTY, SOLID_INTS, CHAR_TO_INT
 
-TILE = 32
+from physics import (TILE, GRAVITY, JUMP_SPEED, PLAYER_SPEED, MAX_FALL,
+                     STOMP_BOUNCE, PLAYER_W, PLAYER_H,
+                     ENEMY_W, ENEMY_H, ENEMY_SPEED)
+
 WIDTH, HEIGHT = 1280, 448
 CAMERA_OFFSET = WIDTH // 3
-ENEMY_W, ENEMY_H = 28, 28
-ENEMY_SPEED = 1
-STOMP_BOUNCE = -13
+
 
 # Load one level into a numpy grid
-grid = loader.load_level(loader.MARIO_DIR / "mario-1-1.txt")
+grid = loader.load_level(loader.MARIO_DIR / "mario-8-1.txt")
 
 ENEMY_TILE = CHAR_TO_INT["E"]
 level_grid = grid.copy()          # pristine copy, keeps the E tiles
@@ -46,17 +47,12 @@ running = True
 
 SPAWN_X = 3 * TILE
 SPAWN_Y = 10 * TILE
-PLAYER_W, PLAYER_H = 24, 48
 player_x = SPAWN_X
 player_y = SPAWN_Y
 player_vy = 0.0
 on_ground = False
 deaths = 0
 won = False
-PLAYER_SPEED = 4
-GRAVITY = 0.8
-MAX_FALL = 16
-JUMP_SPEED = -16
 
 
 def solid_at(px, py):

@@ -10,10 +10,7 @@ import numpy as np
 from tiles import SOLID_INTS
 
 #Same as play.py
-GRAVITY = 0.8
-JUMP_SPEED = -16
-PLAYER_SPEED = 4
-TILE = 32
+from physics import TILE, GRAVITY, JUMP_SPEED, PLAYER_SPEED
 
 PLAYER_TILES_TALL = 2
 
@@ -54,8 +51,8 @@ def standable(grid):
 from collections import deque
 
 MAX_JUMP_UP = 4        # tiles the player can rise
-MAX_JUMP_ACROSS = 5    # tiles cleared horizontally in one jump
-MAX_FALL_ACROSS = 6    # horizontal drift while falling
+MAX_JUMP_ACROSS = 7    # tiles cleared horizontally in one jump
+MAX_FALL_ACROSS = 8    # horizontal drift while falling
 
 
 def _clear_h(grid, row, c0, c1):
