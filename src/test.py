@@ -1,7 +1,7 @@
-#Test out bugs and fix them
-import loader, solver
-for name, g in sorted(loader.load_all().items()):
-    print(f"{name:<14} {solver.is_solvable(g)}")
+"""Test out bugs and fix them"""
+# import loader, solver
+# for name, g in sorted(loader.load_all().items()):
+#     print(f"{name:<14} {solver.is_solvable(g)}")
 
 
 # import loader, solver
@@ -31,3 +31,9 @@ for name, g in sorted(loader.load_all().items()):
 #     lo, hi = max(0, col - 4), min(grid.shape[1], col + 12)
 #     print(f"\n{name}  cols {lo}-{hi}")
 #     print(loader.to_text(grid[:, lo:hi]))
+
+"""Testing solvability of different seeded generator"""
+from generators import rule_based
+import solver
+ok = sum(solver.is_solvable(rule_based.generate(100, seed=s)) for s in range(20))
+print(f"{ok}/20 solvable")
